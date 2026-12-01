@@ -53,6 +53,14 @@
     <string name="untitled_note">Untitled note</string>
     <string name="note_editor_hint">Start writing…</string>
     <string name="note_editor_share">Share</string>
+    <string name="note_more_options">More options</string>
+    <string name="edit_note_details">Edit details</string>
+    <string name="save_note_details">Save changes</string>
+    <string name="saving_note_details">Saving…</string>
+    <string name="delete_note">Delete note</string>
+    <string name="delete_note_confirmation">Delete “%1$s”? This permanently deletes the note.</string>
+    <string name="deleting_note">Deleting…</string>
+    <string name="note_delete_failed">Could not delete note. Please try again.</string>
     <string name="note_share_title">Share note</string>
     <string name="note_share_message">Group join code for “%1$s”</string>
     <string name="note_share_preview_code" translatable="false">R7X4K9M2</string>

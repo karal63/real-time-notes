@@ -49,6 +49,18 @@
             android:visibility="gone"
             app:icon="@drawable/ic_note_share_24"
             tools:visibility="visible" />
+
+        <androidx.appcompat.widget.AppCompatImageButton
+            android:id="@+id/note_more_button"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?attr/selectableItemBackgroundBorderless"
+            android:contentDescription="@string/note_more_options"
+            android:tooltipText="@string/note_more_options"
+            android:visibility="gone"
+            app:srcCompat="@drawable/ic_note_more_24"
+            app:tint="?attr/colorPrimary"
+            tools:visibility="visible" />
     </LinearLayout>
 
     <com.google.android.material.progressindicator.LinearProgressIndicator

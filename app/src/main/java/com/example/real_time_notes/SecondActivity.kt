@@ -23,6 +23,7 @@ import com.google.android.material.textfield.TextInputLayout
 class SecondActivity : AppCompatActivity() {
 
     private lateinit var db: FirebaseFirestore
+    private lateinit var noteActions: NoteActions
     private var notesListener: ListenerRegistration? = null
 
     companion object {
@@ -36,6 +37,7 @@ class SecondActivity : AppCompatActivity() {
         enableNotesEdgeToEdge()
         setContentView(R.layout.activity_second)
         db = FirebaseFirestore.getInstance()
+        noteActions = NoteActions(this, db)
 
         ViewCompat.setOnApplyWindowInsetsListener(findViewById(R.id.main)) { view, insets ->
             val bars = insets.getInsets(WindowInsetsCompat.Type.systemBars())
@@ -106,15 +108,7 @@ class SecondActivity : AppCompatActivity() {
                 if (snapshot == null) return@addSnapshotListener
 
                 notes.clear()
-                notes.addAll(snapshot.documents.map { document ->
-                    Note(
-                        id = document.id,
-                        title = document.getString("title").orEmpty(),
-                        description = document.getString("description").orEmpty(),
-                        isPublic = document.getBoolean("isPublic") ?: false,
-                        ownerId = document.getString("ownerId").orEmpty()
-                    )
-                })
+                notes.addAll(snapshot.documents.map(Note::fromSnapshot))
                 showNotes()
             }
     }
@@ -123,6 +117,11 @@ class SecondActivity : AppCompatActivity() {
         notesListener?.remove()
         notesListener = null
         super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::noteActions.isInitialized) noteActions.dismissDialog()
+        super.onDestroy()
     }
 
     private fun showNotes() {
@@ -149,6 +148,9 @@ class SecondActivity : AppCompatActivity() {
 
             card.setOnClickListener {
                 startActivity(NoteActivity.createIntent(this, note.id, note.title))
+            }
+            if (noteActions.canManage(note)) {
+                card.setOnLongClickListener { anchor -> noteActions.showMenu(anchor, note) }
             }
         }
     }
