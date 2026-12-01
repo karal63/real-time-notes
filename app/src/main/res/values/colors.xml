@@ -1,15 +1,31 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="notes_background">#0A0D0B</color>
-    <color name="notes_surface">#1A231B</color>
-    <color name="notes_surface_raised">#232E24</color>
-    <color name="notes_text">#EDF4E9</color>
-    <color name="notes_text_secondary">#B7C6B4</color>
-    <color name="notes_accent">#AAEF79</color>
-    <color name="notes_on_accent">#17320D</color>
-    <color name="notes_accent_container">#2B4327</color>
-    <color name="notes_on_accent_container">#D0F5BB</color>
-    <color name="notes_outline">#7F917D</color>
-    <color name="notes_outline_subtle">#364536</color>
-    <color name="notes_selection">#55AAEF79</color>
+    <color name="notes_background">#181818</color>
+    <color name="notes_surface">#212121</color>
+    <color name="notes_surface_raised">#2B2B2B</color>
+    <color name="notes_border">#383838</color>
+    <color name="notes_control_outline">#7D7D7D</color>
+
+    <color name="notes_text">#F0EFEB</color>
+    <color name="notes_text_secondary">#A3A3A3</color>
+    <color name="notes_text_muted">#858585</color>
+    <!-- A lighter hint keeps small text legible on raised surfaces. -->
+    <color name="notes_text_hint_on_surface">#929292</color>
+
+    <color name="notes_accent">#D97757</color>
+    <color name="notes_accent_hover">#E58B6D</color>
+    <color name="notes_accent_active">#C46243</color>
+    <!-- The pressed fill for labeled buttons gives dark text at least 4.5:1 contrast. -->
+    <color name="notes_accent_active_with_text">#C86647</color>
+    <color name="notes_on_accent">@color/notes_background</color>
+    <color name="notes_accent_container">#382822</color>
+    <color name="notes_on_accent_container">@color/notes_accent_hover</color>
+    <color name="notes_selection">#55D97757</color>
+    <color name="notes_accent_ripple">#1AD97757</color>
+    <color name="notes_on_accent_ripple">#14F0EFEB</color>
+
+    <color name="notes_error">#FFB4AB</color>
+    <color name="notes_on_error">#561E19</color>
+    <color name="notes_error_container">#4B2521</color>
+    <color name="notes_on_error_container">#FFDAD4</color>
 </resources>

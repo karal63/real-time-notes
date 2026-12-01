@@ -2,9 +2,18 @@
     <style name="Theme.Realtimenotes" parent="Theme.Material3.Dark.NoActionBar">
         <item name="android:colorBackground">@color/notes_background</item>
         <item name="android:windowBackground">@color/notes_background</item>
+        <item name="android:colorAccent">@color/notes_accent</item>
+        <item name="android:colorControlHighlight">@color/notes_accent_ripple</item>
+        <item name="android:textColorPrimary">@color/notes_content_text</item>
+        <item name="android:textColorSecondary">@color/notes_secondary_text</item>
+        <item name="android:textColorHint">@color/notes_field_hint</item>
+        <item name="android:textColorLink">@color/notes_accent_text</item>
         <item name="android:textColorHighlight">@color/notes_selection</item>
-        <item name="colorSurface">@color/notes_surface</item>
+        <item name="colorSurface">@color/notes_surface_raised</item>
         <item name="colorSurfaceVariant">@color/notes_surface_raised</item>
+        <item name="colorSurfaceDim">@color/notes_background</item>
+        <item name="colorSurfaceBright">@color/notes_surface_raised</item>
+        <item name="colorSurfaceContainerLowest">@color/notes_background</item>
         <item name="colorSurfaceContainer">@color/notes_surface</item>
         <item name="colorSurfaceContainerLow">@color/notes_surface</item>
         <item name="colorSurfaceContainerHigh">@color/notes_surface_raised</item>
@@ -19,12 +28,30 @@
         <item name="colorPrimaryInverse">@color/notes_accent_container</item>
         <item name="colorPrimaryContainer">@color/notes_accent_container</item>
         <item name="colorOnPrimaryContainer">@color/notes_on_accent_container</item>
-        <item name="colorSecondary">@color/notes_on_accent_container</item>
-        <item name="colorOnSecondary">@color/notes_on_accent</item>
-        <item name="colorSecondaryContainer">@color/notes_accent_container</item>
-        <item name="colorOnSecondaryContainer">@color/notes_on_accent_container</item>
-        <item name="colorOutline">@color/notes_outline</item>
-        <item name="colorOutlineVariant">@color/notes_outline_subtle</item>
+        <item name="colorSecondary">@color/notes_text_secondary</item>
+        <item name="colorOnSecondary">@color/notes_background</item>
+        <item name="colorSecondaryContainer">@color/notes_surface</item>
+        <item name="colorOnSecondaryContainer">@color/notes_text</item>
+        <item name="colorTertiary">@color/notes_text_secondary</item>
+        <item name="colorOnTertiary">@color/notes_background</item>
+        <item name="colorTertiaryContainer">@color/notes_surface_raised</item>
+        <item name="colorOnTertiaryContainer">@color/notes_text</item>
+        <item name="colorOutline">@color/notes_control_outline</item>
+        <item name="colorOutlineVariant">@color/notes_border</item>
+        <item name="colorControlNormal">@color/notes_text_secondary</item>
+        <item name="colorControlActivated">@color/notes_accent</item>
+        <item name="colorControlHighlight">@color/notes_accent_ripple</item>
+        <item name="colorError">@color/notes_error</item>
+        <item name="colorOnError">@color/notes_on_error</item>
+        <item name="colorErrorContainer">@color/notes_error_container</item>
+        <item name="colorOnErrorContainer">@color/notes_on_error_container</item>
+        <item name="elevationOverlayEnabled">false</item>
+
+        <item name="materialButtonStyle">@style/Widget.Realtimenotes.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.Realtimenotes.OutlinedButton</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Realtimenotes.FloatingActionButton</item>
+        <item name="materialSwitchStyle">@style/Widget.Realtimenotes.Switch</item>
         <item name="textInputOutlinedStyle">@style/Widget.Realtimenotes.TextInput</item>
+        <item name="materialAlertDialogTheme">@style/ThemeOverlay.Realtimenotes.AlertDialog</item>
     </style>
 </resources>

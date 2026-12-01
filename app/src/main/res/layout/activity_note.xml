@@ -12,6 +12,7 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="?attr/colorSurfaceContainer"
         android:gravity="center_vertical"
         android:minHeight="64dp"
         android:paddingStart="8dp"
@@ -24,7 +25,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back_button"
             app:srcCompat="@drawable/ic_note_back_24"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@color/notes_accent_text" />
 
         <TextView
             android:id="@+id/note_editor_title"
@@ -68,7 +69,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:indeterminate="true"
-        android:visibility="gone" />
+        android:visibility="gone"
+        app:trackColor="@color/notes_border" />
 
     <androidx.appcompat.widget.AppCompatEditText
         android:id="@+id/note_editor_input"
@@ -85,6 +87,6 @@
         android:paddingVertical="16dp"
         android:saveEnabled="false"
         android:textAppearance="?attr/textAppearanceBodyLarge"
-        android:textColor="?attr/colorOnSurface"
-        android:textColorHint="?attr/colorOnSurfaceVariant" />
+        android:textColor="@color/notes_content_text"
+        android:textColorHint="@color/notes_text_muted" />
 </LinearLayout>
