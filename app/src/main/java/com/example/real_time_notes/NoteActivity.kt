@@ -10,11 +10,13 @@ import android.view.View
 import android.widget.EditText
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.viewModels
 import androidx.appcompat.app.AppCompatActivity
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.ViewModel
 import com.google.android.gms.tasks.Task
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.dialog.MaterialAlertDialogBuilder
@@ -39,11 +41,22 @@ class NoteActivity : AppCompatActivity() {
     private lateinit var editor: EditText
     private lateinit var titleView: TextView
     private lateinit var shareButton: MaterialButton
+    private lateinit var moreButton: View
     private lateinit var loading: LinearProgressIndicator
+    private lateinit var noteActions: NoteActions
+    private val state: EditorState by viewModels()
+    private var note: Note? = null
+    private var isDeleting = false
     private val saveHandler = Handler(Looper.getMainLooper())
     private val pendingSave = Runnable { saveChanges() }
     private var lastSubmittedBody: String? = null
     private var lastSave: Task<Void>? = null
+
+    internal class EditorState : ViewModel() {
+        data class PendingDeletion(val task: Task<Void>, val draft: String)
+
+        var deletion: PendingDeletion? = null
+    }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -64,26 +77,48 @@ class NoteActivity : AppCompatActivity() {
             insets
         }
 
-        document = FirebaseFirestore.getInstance().collection("notes").document(noteId)
+        val db = FirebaseFirestore.getInstance()
+        document = db.collection("notes").document(noteId)
+        noteActions = NoteActions(this, db)
         editor = findViewById(R.id.note_editor_input)
         titleView = findViewById(R.id.note_editor_title)
         shareButton = findViewById(R.id.note_share_button)
+        moreButton = findViewById(R.id.note_more_button)
         loading = findViewById(R.id.note_editor_loading)
         setTitleText(intent.getStringExtra(EXTRA_NOTE_TITLE))
 
         shareButton.setOnClickListener { showShareDialog() }
+        moreButton.setOnClickListener { anchor ->
+            val currentNote = note ?: return@setOnClickListener
+            noteActions.showMenu(
+                anchor,
+                currentNote,
+                onDetailsSaved = ::showDetails,
+                onDeleting = ::beginDelete
+            )
+        }
         editor.doAfterTextChanged {
             if (editor.isEnabled) scheduleSave()
         }
         findViewById<View>(R.id.note_back_button).setOnClickListener { finish() }
 
-        loadNote()
+        if (state.deletion != null) pauseForDelete() else loadNote()
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::noteActions.isInitialized) observeDeletion()
     }
 
     override fun onStop() {
         super.onStop()
         saveHandler.removeCallbacks(pendingSave)
         saveChanges()
+    }
+
+    override fun onDestroy() {
+        if (::noteActions.isInitialized) noteActions.dismissDialog()
+        super.onDestroy()
     }
 
     private fun setTitleText(title: String?) {
@@ -100,7 +135,55 @@ class NoteActivity : AppCompatActivity() {
             .show()
     }
 
-    private fun loadNote() {
+    private fun showDetails(updatedNote: Note) {
+        note = updatedNote
+        setTitleText(updatedNote.title)
+        shareButton.isVisible = updatedNote.isPublic
+        moreButton.isVisible = noteActions.canManage(updatedNote)
+    }
+
+    private fun pauseForDelete() {
+        isDeleting = true
+        saveHandler.removeCallbacks(pendingSave)
+        loading.isVisible = true
+        editor.isEnabled = false
+        moreButton.isEnabled = false
+        shareButton.isEnabled = false
+    }
+
+    private fun beginDelete(task: Task<Void>) {
+        state.deletion = EditorState.PendingDeletion(task, editor.text.toString())
+        pauseForDelete()
+        observeDeletion()
+    }
+
+    private fun observeDeletion() {
+        val deletion = state.deletion ?: return
+        deletion.task.addOnCompleteListener(this) { task ->
+            state.deletion = null
+            if (task.isSuccessful) {
+                finish()
+            } else {
+                noteActions.showWriteError(R.string.note_delete_failed, task.exception)
+                resumeEditing(deletion.draft)
+            }
+        }
+    }
+
+    private fun resumeEditing(draft: String) {
+        isDeleting = false
+        moreButton.isEnabled = true
+        shareButton.isEnabled = true
+        if (note == null) {
+            loadNote(draft)
+        } else {
+            loading.isVisible = false
+            editor.isEnabled = true
+            scheduleSave()
+        }
+    }
+
+    private fun loadNote(draft: String? = null) {
         loading.isVisible = true
         document.get().addOnCompleteListener { task ->
             if (isFinishing || isDestroyed) return@addOnCompleteListener
@@ -109,19 +192,20 @@ class NoteActivity : AppCompatActivity() {
             if (snapshot == null || !snapshot.exists()) {
                 MaterialAlertDialogBuilder(this)
                     .setMessage(R.string.note_editor_load_failed)
-                    .setPositiveButton(R.string.note_editor_retry) { _, _ -> loadNote() }
+                    .setPositiveButton(R.string.note_editor_retry) { _, _ -> loadNote(draft) }
                     .setNegativeButton(R.string.back_button) { _, _ -> finish() }
                     .setOnCancelListener { finish() }
                     .show()
                 return@addOnCompleteListener
             }
 
-            setTitleText(snapshot.getString("title"))
+            val currentNote = Note.fromSnapshot(snapshot)
+            showDetails(currentNote)
             val body = (snapshot.get(BODY_TEXT_FIELD) as? String).orEmpty()
             lastSubmittedBody = body
-            editor.setText(body)
-            editor.isEnabled = true
-            shareButton.isVisible = snapshot.getBoolean("isPublic") == true
+            editor.setText(draft ?: body)
+            editor.isEnabled = noteActions.canManage(currentNote)
+            if (editor.isEnabled && draft != null && draft != body) scheduleSave()
         }
     }
 
@@ -131,6 +215,7 @@ class NoteActivity : AppCompatActivity() {
     }
 
     private fun saveChanges() {
+        if (isDeleting) return
         val previousBody = lastSubmittedBody ?: return
         val body = editor.text.toString()
         if (body == previousBody && lastSave?.exception == null) return
@@ -140,7 +225,9 @@ class NoteActivity : AppCompatActivity() {
         val context = applicationContext
         lastSave = document.update(BODY_TEXT_FIELD, body).addOnFailureListener { error ->
             Log.e("NoteActivity", "Failed to autosave note", error)
-            Toast.makeText(context, R.string.note_save_failed, Toast.LENGTH_LONG).show()
+            if (!isDeleting) {
+                Toast.makeText(context, R.string.note_save_failed, Toast.LENGTH_LONG).show()
+            }
         }
     }
 }
