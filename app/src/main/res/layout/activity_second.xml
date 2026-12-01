@@ -136,7 +136,7 @@
 
                         <com.google.android.material.button.MaterialButton
                             android:id="@+id/empty_create_note_button"
-                            style="@style/Widget.Material3.Button.TextButton"
+                            style="@style/Widget.Realtimenotes.TextButton"
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="4dp"
@@ -154,10 +154,8 @@
         android:layout_marginEnd="24dp"
         android:layout_marginBottom="24dp"
         android:contentDescription="@string/create_new_note"
-        app:backgroundTint="?attr/colorPrimary"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
-        app:srcCompat="@drawable/ic_add_24"
-        app:tint="?attr/colorOnPrimary" />
+        app:srcCompat="@drawable/ic_add_24" />
 
 </androidx.constraintlayout.widget.ConstraintLayout>

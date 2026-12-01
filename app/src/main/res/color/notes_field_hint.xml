@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_enabled="false" android:color="@color/notes_text_muted" />
+    <item android:state_focused="true" android:color="@color/notes_accent" />
+    <item android:color="@color/notes_text_hint_on_surface" />
+</selector>

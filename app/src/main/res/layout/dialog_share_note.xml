@@ -8,5 +8,5 @@
     android:paddingTop="8dp"
     android:text="@string/note_share_preview_code"
     android:textAppearance="?attr/textAppearanceTitleLarge"
-    android:textColor="?attr/colorPrimary"
+    android:textColor="?attr/colorOnSurface"
     android:textIsSelectable="true" />

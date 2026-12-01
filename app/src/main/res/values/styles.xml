@@ -9,14 +9,46 @@
     </style>
 
     <style name="Widget.Realtimenotes.TextInput" parent="Widget.Material3.TextInputLayout.OutlinedBox">
-        <item name="boxBackgroundColor">?attr/colorSurface</item>
+        <item name="boxBackgroundColor">?attr/colorSurfaceContainer</item>
+        <item name="boxStrokeColor">@color/notes_control_stroke</item>
+        <item name="android:textColorHint">@color/notes_field_hint</item>
+        <item name="hintTextColor">@color/notes_field_hint</item>
+        <item name="placeholderTextColor">@color/notes_field_hint</item>
         <item name="boxCornerRadiusTopStart">14dp</item>
         <item name="boxCornerRadiusTopEnd">14dp</item>
         <item name="boxCornerRadiusBottomStart">14dp</item>
         <item name="boxCornerRadiusBottomEnd">14dp</item>
     </style>
 
+    <style name="Widget.Realtimenotes.Button" parent="Widget.Material3.Button">
+        <item name="backgroundTint">@color/notes_primary_button_fill</item>
+        <item name="android:textColor">@color/notes_primary_button_foreground</item>
+        <item name="iconTint">@color/notes_primary_button_foreground</item>
+        <item name="rippleColor">@color/notes_on_accent_ripple</item>
+        <item name="strokeColor">@color/notes_primary_button_stroke</item>
+        <item name="strokeWidth">2dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="Widget.Realtimenotes.OutlinedButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:textColor">@color/notes_content_text</item>
+        <item name="iconTint">@color/notes_content_text</item>
+        <item name="strokeColor">@color/notes_control_stroke</item>
+        <item name="rippleColor">@color/notes_accent_ripple</item>
+    </style>
+
+    <style name="Widget.Realtimenotes.TextButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">@color/notes_accent_text</item>
+        <item name="iconTint">@color/notes_accent_text</item>
+        <item name="rippleColor">@color/notes_accent_ripple</item>
+    </style>
+
     <style name="Widget.Realtimenotes.ToolbarButton" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:textColor">@color/notes_content_text</item>
+        <item name="iconTint">@color/notes_content_text</item>
+        <item name="strokeColor">@color/notes_control_stroke</item>
+        <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/notes_accent_ripple</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:paddingStart">16dp</item>
         <item name="android:paddingEnd">16dp</item>
@@ -25,11 +57,42 @@
         <item name="iconSize">18dp</item>
     </style>
 
+    <style name="Widget.Realtimenotes.FloatingActionButton" parent="Widget.Material3.FloatingActionButton.Primary">
+        <item name="backgroundTint">@color/notes_accent_control_fill</item>
+        <item name="tint">@color/notes_primary_button_foreground</item>
+        <item name="rippleColor">@color/notes_on_accent_ripple</item>
+        <item name="elevation">0dp</item>
+        <item name="hoveredFocusedTranslationZ">0dp</item>
+        <item name="pressedTranslationZ">0dp</item>
+    </style>
+
+    <style name="Widget.Realtimenotes.Switch" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="trackTint">@color/notes_switch_track</item>
+        <item name="trackDecorationTint">@color/notes_switch_outline</item>
+    </style>
+
     <style name="Widget.Realtimenotes.NoteCard" parent="Widget.Material3.CardView.Outlined">
         <item name="cardBackgroundColor">?attr/colorSurface</item>
         <item name="cardCornerRadius">20dp</item>
         <item name="cardElevation">0dp</item>
-        <item name="strokeColor">?attr/colorOutlineVariant</item>
+        <item name="android:stateListAnimator">@null</item>
+        <item name="strokeColor">@color/notes_card_stroke</item>
         <item name="strokeWidth">1dp</item>
+        <item name="rippleColor">@color/notes_accent_ripple</item>
+    </style>
+
+    <style name="ThemeOverlay.Realtimenotes.AlertDialog" parent="ThemeOverlay.Material3.MaterialAlertDialog">
+        <item name="android:windowElevation">0dp</item>
+        <item name="buttonBarPositiveButtonStyle">@style/Widget.Realtimenotes.DialogAction</item>
+        <item name="buttonBarNegativeButtonStyle">@style/Widget.Realtimenotes.DialogDismiss</item>
+    </style>
+
+    <style name="Widget.Realtimenotes.DialogAction" parent="Widget.Material3.Button.TextButton.Dialog">
+        <item name="android:textColor">@color/notes_accent_text</item>
+        <item name="rippleColor">@color/notes_accent_ripple</item>
+    </style>
+
+    <style name="Widget.Realtimenotes.DialogDismiss" parent="Widget.Realtimenotes.DialogAction">
+        <item name="android:textColor">@color/notes_content_text</item>
     </style>
 </resources>

@@ -25,7 +25,7 @@
             android:background="?attr/selectableItemBackgroundBorderless"
             android:contentDescription="@string/back_button"
             app:srcCompat="@drawable/ic_note_back_24"
-            app:tint="?attr/colorPrimary" />
+            app:tint="@color/notes_accent_text" />
 
         <ScrollView
             android:layout_width="match_parent"
